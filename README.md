@@ -46,14 +46,41 @@ Primero, clona el repositorio en tu máquina local usando Git.
 
    ```bash
    git clone https://gitlab.com/sebas8625348/motomarket_proyectofinal.git
-3.  Cambiar al directorio correcto
-    Una vez clonado el repositorio, debes cambiar al directorio del proyecto:
+## Paso 2: Cambiar al directorio correcto
+Una vez clonado el repositorio, cambia al directorio del proyecto:
 
-    cd '.\Proyecto Lab 3\'
-    Despues Seguir en orden los siguientes comandos:
-    .\motomarket_ambiente\Scripts\activate
-    pip install -r requirements.txt
-    cd .\motomarket_proyecto\
-    python manage.py runserver
 
+cd 'Proyecto Lab 3'
+## Paso 3: Activar el entorno virtual
+A continuación, activa el entorno virtual creado para el proyecto con el siguiente comando:
+
+.\motomarket_ambiente\Scripts\activate
+
+## Paso 4: Instalar las dependencias
+Con el entorno virtual activado, instala las dependencias necesarias para el proyecto desde el archivo requirements.txt:
+
+pip install -r requirements.txt
+
+## Paso 5: Cambiar al directorio del proyecto
+Asegúrate de estar en el directorio correcto para ejecutar los comandos de Django:
+
+cd motomarket_proyecto
+
+## Paso 6: Ejecutar el servidor
+Finalmente, para ver la aplicación en acción, ejecuta el siguiente comando para iniciar el servidor de desarrollo de Django:
+
+python manage.py runserver
+Esto arrancará el servidor en http://127.0.0.1:8000/, y podrás acceder a la plataforma a través de tu navegador web.
+
+## Uso
+Acceder a la página principal: Los usuarios pueden ver el listado de motos disponibles y registrarse o iniciar sesión.
+Área de administración: Si eres un administrador, podrás acceder al panel de administración de Django en http://127.0.0.1:8000/admin para gestionar las motos y usuarios.
+## Soporte
+Si tienes problemas o preguntas sobre el proyecto, por favor crea un Issue en GitLab o contacta a los autores.
+
+## Contribuciones
+Este proyecto es un trabajo final para un curso universitario y no se está aceptando contribuciones externas en este momento.
+
+## Licencia
+Este proyecto es de propiedad de los autores y no tiene licencia abierta.
 
