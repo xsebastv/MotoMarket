@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motomarket - Compra y Venta de Motos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    {% load static %}
+    <link href="{% static 'css/landing-page.css' %}" rel="stylesheet"> 
+    
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="bi bi-shop"></i>
+                Motomarket
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'motos_nuevas' %}">Motos Nuevas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'motos_usadas' %}">Motos Usadas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#motos-destacadas">Motos Destacadas</a>
+                    </li>
+                    {% if user.is_authenticated %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-circle me-1"></i> {{ user.username }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                            {% if user.is_staff %}
+                            <li><a class="dropdown-item" href="{% url 'admin_dashboard' %}"><i class="bi bi-speedometer"></i> Ir al Dashboard</a></li>
+                            {% else %}
+                            <li><a class="dropdown-item" href="{% url 'intereses_cliente' %}"><i class="bi bi-heart"></i> Ver mis intereses recientes</a></li>
+                            {% endif %}
+                            <li><a class="dropdown-item" href="{% url 'logout' %}"><i class="bi bi-box-arrow-right"></i> Cerrar Sesión</a></li>
+                        </ul>
+                    </li>
+                    {% else %}
+                    <li class="nav-item">
+                        <a class="btn btn-outline-primary ms-2" href="{% url 'login' %}">
+                            <i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero bg-primary text-white py-5">
+        <div class="container text-center">
+            <h1 class="fw-bold">¡Encuentra la moto de tus sueños!</h1>
+            <p class="lead">Compra y vende motos de forma fácil, rápida y segura.</p>
+            <a href="{% url 'lista_motos_clientes' %}" class="btn btn-light btn-lg">
+                <i class="bi bi-search"></i> Ver todas las motos
+            </a>
+        </div>
+    </div>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="py-5 bg-light">
+        <div class="container text-center">
+            <h2 class="mb-4 fw-bold">¿Por qué elegir Motomarket?</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <i class="bi bi-speedometer fs-1 text-primary"></i>
+                    <h4 class="mt-3">Rápido</h4>
+                    <p>Encuentra la moto que buscas en cuestión de minutos.</p>
+                </div>
+                <div class="col-md-4">
+                    <i class="bi bi-shield-check fs-1 text-success"></i>
+                    <h4 class="mt-3">Seguro</h4>
+                    <p>Transacciones confiables y verificadas.</p>
+                </div>
+                <div class="col-md-4">
+                    <i class="bi bi-wallet2 fs-1 text-warning"></i>
+                    <h4 class="mt-3">Asequible</h4>
+                    <p>Compra o vende motos al mejor precio del mercado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Motos Destacadas -->
+    <section id="motos-destacadas" class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-4 fw-bold">Motos Destacadas</h2>
+            <div class="row">
+                {% for moto in motos_destacadas %}
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm">
+                        <img src="{{ moto.imagenes.url }}" class="card-img-top" alt="{{ moto.modelo }}">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">{{ moto.marca }} {{ moto.referencia }} {{ moto.modelo }}</h5>
+                            <a href="{% url 'detalles_moto_cliente' moto.id %}" class="btn btn-primary w-100">
+                                <i class="bi bi-eye"></i> Ver detalles
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <p class="text-center">No hay motos destacadas disponibles.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    <!-- Motos Nuevas -->
+    <section id="motos-nuevas" class="py-5">
+        <div class="container">
+            <h2 class="section-title mb-4">Motos Nuevas</h2>
+            <div class="row">
+                {% for moto in motos_nuevas %}
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="{{ moto.imagenes.url }}" class="card-img-top" alt="{{ moto.modelo }}">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ moto.marca }} {{ moto.referencia }} {{ moto.modelo }}</h5>
+                            <a href="{% url 'detalles_moto_cliente' moto.id %}" class="btn btn-primary w-100">
+                                <i class="bi bi-eye"></i> Ver detalles
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <p>No hay motos nuevas disponibles.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Motos Usadas -->
+    <section id="motos-usadas" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title mb-4">Motos Usadas</h2>
+            <div class="row">
+                {% for moto in motos_usadas %}
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="{{ moto.imagenes.url }}" class="card-img-top" alt="{{ moto.modelo }}">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ moto.marca }} {{ moto.referencia }} {{ moto.modelo }}</h5>
+                            <a href="{% url 'detalles_moto_cliente' moto.id %}" class="btn btn-primary w-100">
+                                <i class="bi bi-eye"></i> Ver detalles
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <p>No hay motos usadas disponibles.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2024 <strong>Motomarket</strong>. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

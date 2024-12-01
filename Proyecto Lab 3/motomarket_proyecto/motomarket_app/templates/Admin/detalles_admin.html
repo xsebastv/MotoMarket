@@ -1,0 +1,68 @@
+{% extends 'Admin/admin_dashboard.html' %}
+{% load widget_tweaks %}
+{% load static %} 
+
+{% block content %}
+    <link rel="stylesheet" href="{% static 'css/styles_detalles_admin.css' %}">
+    
+    <div class="container py-5">
+        <div class="text-center mb-4">
+            <h1 class="display-4 text-primary">{{ moto.marca }} {{ moto.referencia }} | {{ moto.estado }}</h1>
+            <hr>
+            <p class="lead">Detalles completos de la moto seleccionada</p>
+        </div>
+
+        <div class="row justify-content-center">
+            
+            <div class="col-md-6">
+                <h4 class="text-muted">Detalles:</h4>
+                <ul class="list-group">
+                    <li class="list-group-item">
+                        <strong>Marca:</strong> {{ moto.marca }}
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Referencia:</strong> {{ moto.referencia }}
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Modelo:</strong> {{ moto.modelo }}
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Estado:</strong> {{ moto.estado }}
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Precio:</strong> ${{ moto.precio|floatformat:2 }}
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Fecha de Publicación:</strong> {{ moto.fecha_publicacion|date:"d M Y, H:i" }}
+                    </li>
+                </ul>
+            </div>
+
+            
+            <div class="col-md-6 text-center">
+                {% if moto.imagenes %}
+                    <img src="{{ moto.imagenes.url }}" alt="{{ moto.modelo }}" class="img-fluid rounded shadow-lg">
+                {% else %}
+                    <p>No hay imagen disponible</p>
+                {% endif %}
+            </div>
+        </div>
+
+       
+        <div class="mt-4 text-center">
+            <a href="{% url 'editar_moto' moto.id %}" class="btn btn-warning btn-lg mx-2">
+                <i class="fas fa-edit"></i> Editar
+            </a>
+            <a href="{% url 'eliminar_moto' moto.id %}" class="btn btn-danger btn-lg mx-2" onclick="return confirm('¿Estás seguro de eliminar esta moto?');">
+                <i class="fas fa-trash-alt"></i> Eliminar
+            </a>
+        </div>
+
+        
+        <div class="text-center mt-3">
+            <a href="{% url 'lista_motos' %}" class="btn btn-secondary btn-lg">
+                <i class="fas fa-arrow-left"></i> Volver a la lista
+            </a>
+        </div>
+    </div>
+{% endblock %}

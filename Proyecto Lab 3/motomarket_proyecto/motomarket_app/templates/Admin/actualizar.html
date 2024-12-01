@@ -1,0 +1,37 @@
+{% extends 'Admin/admin_dashboard.html' %}
+{% block content %}
+    <h2>{% if moto %}Actualizar Moto{% else %}Crear Moto{% endif %}</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="modelo" class="txt_negrita">Modelo</label>
+            {{ form.modelo|add_class:"form-control" }}
+        </div>
+        <div class="form-group">
+            <label for="marca" class="txt_negrita">Marca</label>
+            {{ form.marca|add_class:"form-control" }}
+        </div>
+        <div class="form-group">
+            <label for="año" class="txt_negrita">Año</label>
+            {{ form.año|add_class:"form-control" }}
+        </div>
+        <div class="form-group">
+            <label for="descripcion" class="txt_negrita">Descripción</label>
+            {{ form.descripcion|add_class:"form-control" }}
+        </div>
+        <div class="form-group">
+            <label for="precio" class="txt_negrita">Precio</label>
+            {{ form.precio|add_class:"form-control" }}
+        </div>
+        <div class="form-group">
+            <label for="img" class="txt_negrita">Imagen</label>
+            {{ form.img|add_class:"form-control mb-3" }}
+            {% if moto and moto.img %}
+                <p class="txt_negrita">Imagen Actual:</p>
+                <img src="{{ moto.img.url }}" class="img-fluid" alt="{{ moto.modelo }}">
+            {% endif %}
+        </div>
+        <button type="submit" class="btn btn-primary">Aceptar</button>
+        <a href="{% url 'lista_motos' %}" class="btn btn-secondary">Volver</a>
+    </form>
+{% endblock %}

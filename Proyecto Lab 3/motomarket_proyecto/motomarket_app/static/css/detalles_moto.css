@@ -1,0 +1,283 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f9; 
+    color: #333; 
+}
+
+
+.navbar {
+    background-color: #212529; 
+    padding: 1rem 2rem;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.navbar:hover {
+    background-color: #23272b; 
+}
+
+.navbar .navbar-brand {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #f8f9fa;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.navbar .navbar-nav .nav-link {
+    font-size: 1.1rem;
+    color: #f8f9fa;
+    margin-left: 20px;
+    transition: color 0.3s ease;
+}
+
+.navbar .navbar-nav .nav-link:hover {
+    color: #007bff; 
+}
+
+
+.moto-details {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 40px 20px;
+}
+
+.moto-title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.moto-image-container {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #28a745;
+    margin-top: 10px;
+}
+
+ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+ul li {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+/* Hero Section */
+.hero {
+    height: 80vh;
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364); 
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 15px;
+}
+
+.hero h1 {
+    font-size: 3.5rem; 
+    margin-bottom: 1rem;
+    font-weight: 700;
+    text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.7); 
+}
+
+.hero p {
+    font-size: 1.25rem; 
+    margin-bottom: 20px;
+    font-weight: 300;
+}
+
+.hero .btn {
+    padding: 0.8rem 2rem;
+    font-size: 1.2rem;
+    border-radius: 30px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    transition: background-color 0.3s ease;
+}
+
+.hero .btn:hover {
+    background-color: #0056b3; 
+}
+
+/* Section Titles */
+.section-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #343a40;
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* Card Styles */
+.card {
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.15); 
+}
+
+.card-body {
+    padding: 20px;
+    background-color: #fff; 
+}
+
+.card-title {
+    font-size: 1.2rem; 
+    font-weight: 600;
+    color: #007bff; 
+}
+
+.card-img-top {
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 5px solid #007bff; 
+}
+
+
+.benefit-card {
+    border-radius: 10px;
+    background-color: #fff; 
+    border: 1px solid #ddd; 
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.benefit-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.benefit-card .card-body {
+    padding: 15px;
+    text-align: center; 
+}
+
+footer {
+    background-color: #343a40; 
+    color: #ccc;
+    font-size: 1rem;
+    padding: 30px 0;
+    text-align: center;
+    border-top: 3px solid #007bff;
+}
+
+footer a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: #0056b3;
+    text-decoration: underline; 
+}
+
+footer .social-icons {
+    margin-top: 10px;
+}
+
+footer .social-icons a {
+    font-size: 1.5rem;
+    margin: 0 15px;
+    color: #f8f9fa;
+    transition: color 0.3s ease;
+}
+
+footer .social-icons a:hover {
+    color: #007bff;
+}
+
+.moto-details .price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #28a745;
+    margin-top: 10px;
+}
+
+.moto-details ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.moto-details ul li {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.moto-details .moto-title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.moto-details .moto-image-container {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.moto-details .price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #28a745;
+    margin-top: 10px;
+}
+
+.moto-details ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.moto-details ul li {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+/* Formulario de Interes */
+form .form-label {
+    font-weight: bold;
+}
+
+form .form-control {
+    border-radius: 10px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+form .btn {
+    border-radius: 30px;
+    font-weight: bold;
+    background-color: #007bff;
+    border: none;
+    padding: 12px 25px;
+}
+
+form .btn:hover {
+    background-color: #0056b3;
+}
+
+footer {
+    background-color: #212529;
+    color: white;
+}

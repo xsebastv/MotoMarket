@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Motos - Motomarket</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    {% load static %}
+    <link href="{% static 'css/lista_motos.css' %}" rel="stylesheet">
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="{% url 'landing_page' %}">
+                <i class="bi bi-shop"></i>
+                Motomarket
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{% url 'landing_page' %}">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'motos_nuevas' %}">Motos Nuevas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'motos_usadas' %}">Motos Usadas</a>
+                    </li>
+                   
+                    {% if user.is_authenticated %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-circle me-1"></i> {{ user.username }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                            {% if user.is_staff %}
+                            <li><a class="dropdown-item" href="{% url 'admin_dashboard' %}"><i class="bi bi-speedometer"></i> Ir al Dashboard</a></li>
+                            {% else %}
+                            <li><a class="dropdown-item" href="{% url 'intereses_cliente' %}"><i class="bi bi-heart"></i> Ver mis intereses recientes</a></li>
+                            {% endif %}
+                            <li><a class="dropdown-item" href="{% url 'logout' %}"><i class="bi bi-box-arrow-right"></i> Cerrar Sesión</a></li>
+                        </ul>
+                    </li>
+                    {% else %}
+                    <li class="nav-item">
+                        <a class="btn btn-outline-primary ms-2" href="{% url 'login' %}">
+                            <i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    
+    <section class="search-section py-5">
+        <div class="container text-center">
+            <h2>Buscar Motos</h2>
+            <form method="GET" action="{% url 'lista_motos' %}" class="d-flex justify-content-center">
+                <input type="text" name="q" class="form-control" placeholder="Busca por marca, modelo..." value="{{ request.GET.q }}">
+                <button type="submit" class="btn btn-primary ms-2">Buscar</button>
+            </form>
+        </div>
+    </section>
+
+    
+    <section class="motos-list py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Todas las Motos</h2>
+            <div class="row">
+                {% for moto in motos %}
+                <div class="col-md-4 mb-4">
+                    <div class="card moto-card">
+                        <img src="{{ moto.imagenes.url }}" class="card-img-top" alt="{{ moto.modelo }}">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ moto.marca }} {{ moto.referencia }} {{ moto.modelo }} | {{ moto.estado }}</h5>
+                            <p class="card-text">{{ moto.descripcion|truncatewords:20 }}</p>
+                            <a href="{% url 'detalles_moto_cliente' moto.id %}" class="btn btn-primary">Ver detalles</a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <p>No se encontraron motos que coincidan con tu búsqueda.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <p class="footer-text">&copy; 2024 Motomarket. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

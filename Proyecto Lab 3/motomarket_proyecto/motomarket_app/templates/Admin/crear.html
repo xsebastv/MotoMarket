@@ -1,0 +1,59 @@
+    {% extends 'Admin/admin_dashboard.html' %}
+    {% load widget_tweaks %}
+
+    {% block content %}
+        <h2>Añadir Moto</h2>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <label for="categoria" class="form-label">Categoría</label>
+                {{ form.categoria|add_class:"form-select" }}
+            </div>
+
+            <div class="mb-3">
+                <label for="marca" class="form-label">Marca</label>
+                {{ form.marca|add_class:"form-control" }}
+            </div>
+
+            <div class="mb-3">
+                <label for="referencia" class="form-label">Referencia</label>
+                {{ form.referencia|add_class:"form-control" }}
+            </div>
+
+            <div class="mb-3">
+                <label for="modelo" class="form-label">Modelo/Año</label>
+                {{ form.modelo|add_class:"form-control" }}
+            </div>
+
+            <div class="mb-3">
+                <label for="precio" class="form-label">Precio</label>
+                {{ form.precio|add_class:"form-control" }}
+            </div>
+
+            <div class="mb-3">
+                <label for="descripcion" class="form-label">Descripción</label>
+                {{ form.descripcion|add_class:"form-control" }}
+            </div>
+
+            <div class="mb-3">
+                <label for="imagenes" class="form-label">Imágenes</label>
+                {{ form.imagenes|add_class:"form-control-file" }}
+            </div>
+
+            <div class="mb-3">
+                <label for="estado" class="form-label">Estado</label>
+                {{ form.estado|add_class:"form-select" }}
+            </div>
+
+            <div class="mb-3">
+                <label for="destacada" class="form-label">¿Es destacada?</label>
+                {{ form.destacada|add_class:"form-check-input" }}
+            </div>
+
+            <button type="submit" class="btn btn-primary">Guardar</button>
+        </form>
+
+        <a href="{% url 'lista_motos' %}" class="btn btn-secondary mt-3">Volver a la lista</a>
+    {% endblock %}

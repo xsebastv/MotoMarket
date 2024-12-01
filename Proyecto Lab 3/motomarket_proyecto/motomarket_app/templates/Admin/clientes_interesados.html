@@ -1,0 +1,42 @@
+{% extends 'Admin/admin_dashboard.html' %}
+{% block content %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/styles_clientes_interesados_admin.css' %}">
+<div class="container mt-4">
+      <div class="text-center mb-4">
+          <h2 class="display-4 text-primary">Clientes Interesados</h2>
+          <p class="lead">Consulta todos los clientes interesados en tus motos</p>
+      </div>
+
+      <div class="card shadow-lg">
+          <div class="card-body">
+              <table class="table table-bordered table-hover">
+                  <thead class="thead-dark">
+                      <tr>
+                          <th>Nombre del Cliente</th>
+                          <th>Correo Electrónico</th>
+                          <th>Teléfono</th>
+                          <th>Motocicleta</th>
+                          <th>Fecha de Interés</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      {% for interes in intereses %}
+                      <tr>
+                          <td>{{ interes.nombre }}</td>
+                          <td>{{ interes.email }}</td>
+                          <td>{{ interes.telefono }}</td>
+                          <td>{{ interes.moto.referencia }}</td>
+                          <td>{{ interes.fecha_interes|date:"d M Y" }}</td>
+                      </tr>
+                      {% empty %}
+                      <tr>
+                          <td colspan="5" class="text-center text-muted">No hay clientes interesados.</td>
+                      </tr>
+                      {% endfor %}
+                  </tbody>
+              </table>
+          </div>
+      </div>
+  </div>
+{% endblock %}
