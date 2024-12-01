@@ -44,11 +44,11 @@ Primero, clona el repositorio en tu máquina local usando Git.
 
    ```bash
    git clone https://gitlab.com/sebas8625348/motomarket_proyectofinal.git
-## Paso 2: Cambiar al directorio correcto
+3. Cambiar al directorio correcto
 Una vez clonado el repositorio, cambia al directorio del proyecto:
 
-
-cd 'Proyecto Lab 3'
+    ```bash
+    cd 'Proyecto Lab 3'
 ## Paso 3: Activar el entorno virtual
 A continuación, activa el entorno virtual creado para el proyecto con el siguiente comando:
     ```bash
