@@ -21,12 +21,10 @@
 
 - **Python 3.10 o superior.**
 - **PostgreSQL** (gestionado por Google Cloud SQL para este proyecto).
-- **Google Cloud SDK** (si trabajas con Google Cloud).
 - **Visual Studio Code** como editor de código.
 - **Extensiones de VS Code recomendadas:**
   - Python
   - Django
-  - GitLens
   - PostgreSQL (para gestionar la base de datos desde VS Code)
 
 ### Dependencias del Proyecto:
