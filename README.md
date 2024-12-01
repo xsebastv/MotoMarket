@@ -1,6 +1,7 @@
 # MotoMarket_ProyectoFinal
-
-
+# Elaborado Por:
+# Juan Sebastian Rios-95806
+# Ian Marco Arango Velez-98947
 
 ## Getting started
 
