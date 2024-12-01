@@ -50,19 +50,19 @@ Una vez clonado el repositorio, cambia al directorio del proyecto:
 ## Paso 3: Activar el entorno virtual
 A continuación, activa el entorno virtual creado para el proyecto con el siguiente comando:
 
-    ```bash
+    
     .\motomarket_ambiente\Scripts\activate
 
 ## Paso 4: Instalar las dependencias
 Con el entorno virtual activado, instala las dependencias necesarias para el proyecto desde el archivo requirements.txt:
 
-    ```bash
+    
     pip install -r requirements.txt
 
 ## Paso 5: Cambiar al directorio del proyecto
 Asegúrate de estar en el directorio correcto para ejecutar los comandos de Django:
 
-    ```bash
+    
     cd motomarket_proyecto
 
 ## Paso 6: Ejecutar el servidor
