@@ -1,8 +1,7 @@
 # MotoMarket Proyecto Final
 
 **Elaborado Por:**
-- Juan Sebastian Rios - 95806
-- Ian Marco Arango Velez - 98947
+- Juan Sebastian Rios
 
 ## Descripción
 
